@@ -1,6 +1,4 @@
-import Toybox.Communications;
 import Toybox.Lang;
-import Toybox.StringUtil;
 import Toybox.Time;
 
 // Fetches today's values, then the six-week history, and hands one result to onDone:
@@ -19,7 +17,7 @@ class Fetcher {
     }
 
     function start() as Void {
-        request(WELLNESS_URL + "/" + _today, method(:onToday));
+        Http.getJson(WELLNESS_URL + "/" + _today, method(:onToday));
     }
 
     function onToday(code, data) as Void {
@@ -36,7 +34,7 @@ class Fetcher {
         };
         // A full wellness record is about 900 bytes; six weeks of them are too large for the phone link.
         var oldest = Dates.isoDaysAgo(Store.HISTORY_DAYS - 1);
-        request(WELLNESS_URL + "?oldest=" + oldest + "&newest=" + _today + "&fields=ctl,atl", method(:onHistory));
+        Http.getJson(WELLNESS_URL + "?oldest=" + oldest + "&newest=" + _today + "&fields=ctl,atl", method(:onHistory));
     }
 
     function onHistory(code, data) as Void {
@@ -61,14 +59,6 @@ class Fetcher {
             _result["e"] = error;
         }
         _onDone.invoke(_result);
-    }
-
-    private function request(url as String, callback as Method) as Void {
-        Communications.makeWebRequest(url, null, {
-            :method => Communications.HTTP_REQUEST_METHOD_GET,
-            :headers => {"Authorization" => "Basic " + StringUtil.encodeBase64("API_KEY:" + Secrets.API_KEY)},
-            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
-        }, callback);
     }
 
     private function toFloat(value) as Float? {
