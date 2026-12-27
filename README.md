@@ -28,3 +28,7 @@ The watch fetches new values every 30 minutes, and when you open the app. The re
 4. Copy `bin/intervals.prg` to the watch as in [Side Loading an App](https://developer.garmin.com/connect-iq/connect-iq-basics/your-first-app/). On a Mac this needs an MTP app such as [OpenMTP](https://openmtp.ganeshrvel.com).
 
 The API key is compiled into `intervals.prg`, so don't share the file.
+
+## Other watches
+
+The app is made for the Forerunner 255S Music, but it is easy to adapt. Add the watch's product id in `manifest.xml` and build with `-d` set to it. The glance takes its size from the watch. The detail pages are drawn for a round 218 × 218 screen, so on another size their coordinates in `source/DetailView.mc` need adjusting.
