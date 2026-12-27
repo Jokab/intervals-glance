@@ -19,16 +19,12 @@ The watch fetches new values every 30 minutes, and when you open the app. The re
 
 ## Install
 
-1. Install the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/), and download the Forerunner 255S Music device in the SDK Manager.
+1. Set up the SDK, the Forerunner 255S Music device and a developer key as in Garmin's [Getting Started](https://developer.garmin.com/connect-iq/connect-iq-basics/getting-started/).
 2. Copy `source/Secrets.mc.example` to `source/Secrets.mc` and put your intervals.icu API key in it (Settings → Developer Settings). The file is git-ignored.
-3. Build:
+3. Build for `fr255sm`:
    ```sh
-   openssl genrsa -out developer_key.pem 4096
-   openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
-   monkeyc -d fr255sm -f monkey.jungle -o bin/intervals.prg -y developer_key.der -r
+   monkeyc -d fr255sm -f monkey.jungle -o bin/intervals.prg -y <your developer key> -r
    ```
-4. Connect the watch with USB and copy `bin/intervals.prg` to `GARMIN/APPS`. On a Mac this needs an MTP app such as [OpenMTP](https://openmtp.ganeshrvel.com).
+4. Copy `bin/intervals.prg` to the watch as in [Side Loading an App](https://developer.garmin.com/connect-iq/connect-iq-basics/your-first-app/). On a Mac this needs an MTP app such as [OpenMTP](https://openmtp.ganeshrvel.com).
 
 The API key is compiled into `intervals.prg`, so don't share the file.
-
-To try it in the simulator: `connectiq && monkeydo bin/intervals.prg fr255sm`. `screenshots.jungle` builds a version with made-up data instead of calling intervals.icu.
